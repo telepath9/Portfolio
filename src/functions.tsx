@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+
 /*
 export default function Avatar(){ 
     return(
@@ -79,14 +80,18 @@ export function CounterButton(){
             let r_color:number =  getRandomInt(0,255);
             let g_color:number =  getRandomInt(0,255);
             let b_color:number =  getRandomInt(0,255);
-            counterButton.style.backgroundColor= `rgb( ${r_color}, ${g_color}, ${b_color})`;
+           //counterButton.style.backgroundColor= `rgb( ${r_color}, ${g_color}, ${b_color})`;
 
+           //right contrast is now calculated with contrast-color() in css
+            counterButton.style.setProperty('--button-color', `rgb( ${r_color}, ${g_color}, ${b_color})`);
+
+            /*  
             if(r_color <= 20 || g_color <= 40 || b_color <= 25 ){
                 counterButton.style.color= `rgb( 245, 240, 232)`;
             }
             else{
                 counterButton.style.color= `rgb( 0, 0, 0)`;
-            }
+            }*/
         }
     }
 
@@ -96,7 +101,7 @@ export function CounterButton(){
             Reset
         </button>
 
-        <button style={{ width: "160px", maxWidth: "160px",  gridArea: "but-2"}} type="button" className="btn" id="count" onClick={handleClick}>
+        <button style={{ width: "160px", maxWidth: "160px",  gridArea: "but-2"}} type="button" className="btn counterBtn" id="count" onClick={handleClick}>
             <span>You clicked {counter} times</span>
         </button>
         </>
@@ -104,8 +109,6 @@ export function CounterButton(){
 
     
 }
-
-
 
 export default function ColorButton(){
     function handleClick() {
@@ -136,7 +139,7 @@ export default function ColorButton(){
     }
 
     return( //handleClick è passata come PROP a <button>
-        <button style={{gridArea: "but-3"}} type="button" className="btn" onClick={handleClick}>    
+        <button style={{gridArea: "but-3"}} type="button" className="btn colorBtn" onClick={handleClick}>    
               Click me!
         </button>
 

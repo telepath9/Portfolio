@@ -201,7 +201,7 @@ function App() {
 
 
       </svg>
-
+         
 
       <div className="grid_container" id="grid_contId">
         {/*<div id="h1div"> <h1 id="title1">My Portfolio</h1>
